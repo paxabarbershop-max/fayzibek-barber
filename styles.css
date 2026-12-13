@@ -154,3 +154,71 @@ footer{border-top-color:var(--line);padding-block:30px;font-size:9px;letter-spac
 }
 html[dir="rtl"] .review-story:before{right:auto;left:25px}
 html[dir="rtl"] .portrait strong{left:auto;right:30px}
+
+
+/* Mobile refinement: cleaner rhythm, readable controls and balanced layout */
+@media (max-width:760px){
+  html{scroll-padding-top:78px}
+  header{height:68px;gap:10px;padding-inline:16px}
+  .logo{font-size:14px;letter-spacing:1.5px}
+  .logo small{font-size:8px;letter-spacing:2px}
+  #language{min-width:52px;padding:8px 7px;font-size:10px}
+  .menu{font-size:24px;padding:8px}
+  nav{top:67px;box-shadow:0 18px 30px #0008}
+  .hero{padding-top:38px;padding-bottom:58px;gap:28px}
+  .hero .eyebrow{font-size:9px;letter-spacing:2px}
+  .hero h1{font-size:clamp(43px,11.5vw,64px);line-height:1.02;letter-spacing:-.065em}
+  .lead{max-width:100%;font-size:13px;line-height:1.8}
+  .hero .btn{width:100%;justify-content:center;min-height:52px}
+  .stats{margin-top:34px;gap:10px}
+  .stats>div{min-width:0}
+  .stats b{font-size:clamp(11px,3.3vw,14px);white-space:nowrap}
+  .stats small{font-size:8px;line-height:1.4}
+  .portrait{width:100%;height:clamp(320px,105vw,440px);box-shadow:8px 8px 0 rgba(210,176,120,.06)}
+  .portrait strong{left:18px;bottom:18px;font-size:23px}
+  .intro{padding:65px 0;gap:8px}
+  .intro h2,.learn h2,.booking h2,.contacts h2{font-size:clamp(39px,10vw,54px);letter-spacing:-.06em}
+  .intro p:not(.eyebrow){font-size:13px;line-height:1.85}
+  .section{padding:66px 0}
+  .heading{display:block;margin-bottom:28px}
+  .heading h2{font-size:clamp(37px,9.6vw,53px);line-height:1.04}
+  .heading>p{margin-top:12px;font-size:11px}
+  .prices button{grid-template-columns:24px minmax(0,1fr) auto 12px;gap:7px;padding:18px 0}
+  .prices b{font-size:13px;line-height:1.35}
+  .prices b small{max-width:155px;font-size:9px;line-height:1.5}
+  .prices strong{font-size:10px;white-space:nowrap}
+  .prices strong small{font-size:8px}
+  .gallery{grid-template-columns:1fr 1fr;grid-template-rows:220px 150px 150px;gap:8px}
+  .work:first-child{grid-row:span 2}
+  .work:last-child{grid-column:2}
+  .work>small{font-size:8px;letter-spacing:1px;left:9px;bottom:10px}
+  .review-story{padding:23px 18px}
+  .review-story-top{align-items:flex-start;flex-wrap:wrap}
+  .review-story h3{font-size:25px;margin:24px 0 12px}
+  .review-story p{font-size:12px;line-height:1.8}
+  .why-grid{grid-template-columns:1fr 1fr;gap:8px}
+  .why-card{min-height:175px;padding:16px 12px}
+  .why-card h3{font-size:13px;line-height:1.4;margin:16px 0 8px}
+  .why-card p{font-size:10px;line-height:1.7}
+  .learn{padding:66px 0;gap:28px}
+  .learn-art{height:260px}
+  .learn li{font-size:11px;padding:13px 0}
+  .booking{padding:66px 0;gap:26px}
+  form{padding:20px 15px}
+  input,select,textarea{font-size:16px;min-height:48px;padding:13px}
+  .two{gap:9px}
+  .two label{min-width:0}
+  form .btn{min-height:52px}
+  .contacts{padding:58px 0 72px;gap:18px}
+  footer{padding:20px 16px 88px}
+  .mobile-cta{left:14px;right:14px;bottom:10px;border-radius:2px;min-height:50px;display:flex;align-items:center;justify-content:center}
+}
+@media(max-width:360px){
+  .wrap{width:calc(100% - 32px)}
+  header{padding-inline:12px}
+  .prices button{grid-template-columns:20px minmax(0,1fr) auto 10px;gap:5px}
+  .prices b{font-size:12px}
+  .prices strong{font-size:9px}
+  .stats{gap:7px}
+  .gallery{grid-template-rows:190px 130px 130px}
+}
