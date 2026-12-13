@@ -39,7 +39,7 @@ document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>nav
 document.querySelector('#year').textContent=new Date().getFullYear();
 const date=document.querySelector('#date'),now=new Date();
 date.min=new Date(now-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
-const select=document.querySelector('#service');
+const select=document.querySelector('#service');select.querySelectorAll('option').forEach(o=>{if(!o.hasAttribute('value'))o.value=o.textContent.trim()});
 function pick(v){select.value=v;document.querySelector('#booking').scrollIntoView({behavior:'smooth'});setTimeout(()=>select.focus({preventScroll:true}),400)}
 document.querySelectorAll('[data-service]').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.originalService||b.dataset.service)));
 const box=document.querySelector('#lightbox'),big=box.querySelector('img');
