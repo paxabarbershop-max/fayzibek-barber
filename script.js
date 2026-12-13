@@ -23,6 +23,12 @@ Object.assign(translations.en,{"от 100 000":"from 100,000","от 300 000":"fro
 Object.assign(translations.tj,{"от 100 000":"аз 100 000","от 300 000":"аз 300 000","от 500 000":"аз 500 000","от 600 000":"аз 600 000","сум":"сӯм","Добавь фото":"Акс илова кун","Стиль для особенного дня":"Услуб барои рӯзи махсус","«Я был в Самарканде и довольно долго искал мастера, которому можно доверить свою стрижку. Мне посоветовали Файзибека — и я не пожалел. Он внимательно выслушал мои пожелания, помог определиться с образом и аккуратно выполнил работу.":"«Ман дар Самарқанд будам ва муддати зиёд устоеро меҷустам, ки мӯямро ба ӯ бовар кунам. Ба ман Файзибекро тавсия доданд ва пушаймон нашудам. Ӯ хоҳишҳои маро бодиққат шунид, дар интихоби образ ёрӣ дод ва корро бо диққат анҷом дод.","Результатом остался очень доволен. Теперь знаю, к кому обратиться, когда буду снова в Самарканде. Файз, у тебя действительно золотые руки!»":"Аз натиҷа хеле қаноатманд шудам. Акнун медонам, ки ҳангоми боз ба Самарқанд омадан ба кӣ муроҷиат кунам. Файз, дастони ту воқеан тиллоӣ ҳастанд!»"});
 Object.assign(translations.ar,{"от 100 000":"ابتداءً من 100,000","от 300 000":"ابتداءً من 300,000","от 500 000":"ابتداءً من 500,000","от 600 000":"ابتداءً من 600,000","сум":"سوم","Добавь фото":"أضف صورة","Стиль для особенного дня":"أناقة ليوم مميز","«Я был в Самарканде и довольно долго искал мастера, которому можно доверить свою стрижку. Мне посоветовали Файзибека — и я не пожалел. Он внимательно выслушал мои пожелания, помог определиться с образом и аккуратно выполнил работу.":"«كنت في سمرقند وبحثت طويلاً عن حلاق أثق به. نصحوني بفايزبيك ولم أندم. استمع إلى رغباتي بعناية، وساعدني في اختيار الإطلالة ونفذ العمل بإتقان.","Результатом остался очень доволен. Теперь знаю, к кому обратиться, когда буду снова в Самарканде. Файз, у тебя действительно золотые руки!»":"كنت سعيداً جداً بالنتيجة. الآن أعرف إلى من ألجأ عندما أعود إلى سمرقند. فايز، لديك حقاً يدان ذهبيتان!»"});
 
+
+Object.assign(translations.uz,{"04 — ОБУЧЕНИЕ":"04 — TA’LIM","06 — ЗАПИСЬ":"06 — YOZILISH","Ежедневно · 10:00–22:00":"Har kuni · 10:00–22:00","Instagram @fayzibek_barber ↗":"Instagram @fayzibek_barber ↗","Telegram ↗":"Telegram ↗"});
+Object.assign(translations.en,{"04 — ОБУЧЕНИЕ":"04 — TRAINING","06 — ЗАПИСЬ":"06 — BOOKING","Ежедневно · 10:00–22:00":"Daily · 10:00–22:00","Instagram @fayzibek_barber ↗":"Instagram @fayzibek_barber ↗","Telegram ↗":"Telegram ↗"});
+Object.assign(translations.tj,{"04 — ОБУЧЕНИЕ":"04 — ОМӮЗИШ","06 — ЗАПИСЬ":"06 — НОМНАВИСӢ","Ежедневно · 10:00–22:00":"Ҳар рӯз · 10:00–22:00","Instagram @fayzibek_barber ↗":"Instagram @fayzibek_barber ↗","Telegram ↗":"Telegram ↗"});
+Object.assign(translations.ar,{"04 — ОБУЧЕНИЕ":"04 — التدريب","06 — ЗАПИСЬ":"06 — الحجز","Ежедневно · 10:00–22:00":"يومياً · 10:00–22:00","Instagram @fayzibek_barber ↗":"إنستغرام @fayzibek_barber ↗","Telegram ↗":"تيليجرام ↗"});
+
 const languageNames={ru:"RU",uz:"UZ",en:"EN",tj:"TJ",ar:"AR"};
 const originals=[];
 const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
@@ -38,6 +44,7 @@ function setLanguage(lang){
  attrs.forEach(([el,a,original])=>el.setAttribute(a,dict[original]||original));
  document.documentElement.lang=lang==="tj"?"tg":lang;
  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ document.title=({ru:"Fayzibek Barber — твой стиль",uz:"Fayzibek Barber — sening uslubing",en:"Fayzibek Barber — Your Style",tj:"Fayzibek Barber — услуби ту",ar:"فايزبيك باربر — أسلوبك"})[lang];
  selector.value=lang;
  document.querySelectorAll("[data-service]").forEach(b=>{const ru=b.dataset.originalService||b.dataset.service;if(!b.dataset.originalService)b.dataset.originalService=ru;b.dataset.service=dict[ru]||ru;});
  const status=document.querySelector("#status");if(status)status.textContent=dict["После нажатия откроется Telegram с готовой заявкой. Проверь данные и нажми «Отправить»."]||"После нажатия откроется Telegram с готовой заявкой. Проверь данные и нажми «Отправить».";
