@@ -50,10 +50,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')box.classList.remove
 document.querySelector('#form').addEventListener('submit',async e=>{
  e.preventDefault();const f=e.currentTarget;if(!f.reportValidity())return;const d=Object.fromEntries(new FormData(f));const status=document.querySelector('#status');
  if(!/^(@[A-Za-z0-9_]{5,}|\+?[0-9()\s-]{7,})$/.test(d.contact.trim())){status.textContent='Укажи корректный телефон или Telegram @username.';return}
- if(d.time<'10:00'||d.time>'22:00'||d.date<date.min){status.textContent='Выбери дату не раньше сегодняшней и время с 10:00 до 22:00.';return}
+ if(d.time<'10:00'||d.time>'22:00'||d.date<date.min){status.textContent=({uz:'Bugundan oldingi sanani emas, 10:00–22:00 oralig‘idagi vaqtni tanlang.',en:'Choose a date from today onward and a time between 10:00 and 22:00.',tj:'Санаи имрӯз ё баъдтар ва вақти аз 10:00 то 22:00-ро интихоб кун.',ar:'اختر تاريخ اليوم أو بعده ووقتاً بين 10:00 و22:00.'})[selector.value]||'Выбери дату не раньше сегодняшней и время с 10:00 до 22:00.';return}
  const msg=['FAYZIBEK BARBER · BOOKING','Name: '+d.name,'Contact: '+d.contact,'Service: '+d.service,'Date: '+d.date,'Time: '+d.time,'Comment: '+(d.comment||'—')].join('\n');
  const url='https://t.me/fayzibek_barber?text='+encodeURIComponent(msg);
- status.textContent='Открываем Telegram с готовой заявкой. Проверь текст и нажми «Отправить».';window.open(url,'_blank','noopener');
+ status.textContent=({uz:'Telegram’da tayyor ariza ochilmoqda. Ma’lumotlarni tekshirib, «Yuborish»ni bosing.',en:'Opening Telegram with your request. Check the details and tap “Send”.',tj:'Telegram бо дархости омода кушода мешавад. Маълумотро санҷида, «Фиристодан»-ро пахш кун.',ar:'يفتح تيليجرام مع طلبك. تحقق من البيانات واضغط «إرسال».'})[selector.value]||'Открываем Telegram с готовой заявкой. Проверь текст и нажми «Отправить».';window.open(url,'_blank','noopener');
 });
 setLanguage("ru");
 })();
